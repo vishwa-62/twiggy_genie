@@ -9,21 +9,35 @@ Twiggy Genie is a demo-capable AI-powered food ordering monorepo. The workspace 
 - `datasets/`: demo data and import notes
 
 ## Local startup (Windows)
+
+### Terminal 1: Backend
+
 ```powershell
 py -m pip install -r backend\requirements.txt
 cd backend
 py -m uvicorn app:app --host 127.0.0.1 --port 8000
+```
 
-# second terminal
+Run the two commands below from the project root.
+
+### Terminal 2: MCP server
+
+```powershell
 cd mcp-server
 py -m pip install -r requirements.txt
 py server.py
-
-# third terminal
-cd frontend
-npm install
-npm run dev
 ```
+
+Run the two commands below from the project root.
+
+### Terminal 3: Frontend
+
+```powershell
+Set-Location frontend
+npm install
+npm run dev -- --host 127.0.0.1
+```
+
 Open `http://localhost:5173`. The backend runs at `http://localhost:8000` and MCP at `http://localhost:8001/mcp`.
 
 ## MCP
